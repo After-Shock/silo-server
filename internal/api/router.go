@@ -2940,6 +2940,7 @@ func NewRouter(deps Dependencies) chi.Router {
 
 				// Admin routes.
 				if adminHandler != nil {
+					r.With(requireActingAdmin).Get("/system/capabilities", handlers.SystemCapabilitiesHandler(brandingHandler != nil).ServeHTTP)
 					r.Route("/admin", func(r chi.Router) {
 						metadataItemAccess := requireActingAdmin
 						if metadataCurationAccess != nil {

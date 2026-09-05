@@ -11,6 +11,26 @@ This document is new and covers only the routes listed below. The rest of the
 admin surface predates it and is currently documented by the code and by the
 design documents under `docs/design/`.
 
+## Integration capability discovery
+
+`GET /api/v1/system/capabilities` requires an authenticated acting admin.
+Scoped API keys with `admin:users` may read it; scopes never bypass the admin
+role check. Responses use `Cache-Control: no-store`:
+
+```json
+{"api_version":"1","capabilities":["users.identity.v1","branding.v1"]}
+```
+
+`users.identity.v1` describes the existing native admin user list, lookup,
+creation and update operations: stable account IDs and username/email identity
+fields. `branding.v1` is included only when the branding service is configured
+and describes the existing public `/api/v1/theme/branding` and asset reads.
+It does not promise that custom branding has been uploaded.
+
+Playback snapshot or termination contracts are not advertised by this endpoint.
+This is additive discovery for administrative integrations; Apple, Android and
+Jellyfin clients retain their existing user and branding APIs unchanged.
+
 ## Branding assets
 
 Uploadable images white-label the server: the sidebar wordmark, the square

@@ -26,6 +26,8 @@ func TestAPIKeyScopesAllow(t *testing.T) {
 		{"empty scopes allow anything", []string{}, http.MethodGet, "/api/v1/watch/home", true},
 
 		{"users list", users, http.MethodGet, "/api/v1/admin/users", true},
+		{"users discovery", users, http.MethodGet, "/api/v1/system/capabilities", true},
+		{"users discovery is read only", users, http.MethodPost, "/api/v1/system/capabilities", false},
 		{"users create", users, http.MethodPost, "/api/v1/admin/users", true},
 		{"users get", users, http.MethodGet, "/api/v1/admin/users/42", true},
 		{"users update", users, http.MethodPut, "/api/v1/admin/users/42", true},

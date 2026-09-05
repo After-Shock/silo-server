@@ -24,6 +24,7 @@ type scopeRoute struct {
 
 var apiKeyScopeRoutes = map[string][]scopeRoute{
 	auth.ScopeAdminUsers: {
+		{http.MethodGet, regexp.MustCompile(`^/api/v1/system/capabilities$`)},
 		{http.MethodGet, regexp.MustCompile(`^/api/v1/admin/users$`)},
 		{http.MethodPost, regexp.MustCompile(`^/api/v1/admin/users$`)},
 		{http.MethodGet, regexp.MustCompile(`^/api/v1/admin/users/[0-9]+$`)},
